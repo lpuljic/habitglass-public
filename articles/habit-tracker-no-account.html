@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A habit tracker with no account or sign-up — HabitGlass</title>
+<meta name="description" content="Why a habit tracker shouldn't need an account, what to check before you trust one with your data, and how HabitGlass keeps your habits on your iPhone.">
+<link rel="canonical" href="https://habitglass.info/articles/habit-tracker-no-account.html">
+<meta name="author" content="Lano Puljic">
+<meta name="theme-color" content="#07080c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HabitGlass">
+<meta property="og:title" content="A habit tracker with no account or sign-up — HabitGlass">
+<meta property="og:description" content="Why a habit tracker shouldn't need an account, what to check before you trust one with your data, and how HabitGlass keeps your habits on your iPhone.">
+<meta property="og:url" content="https://habitglass.info/articles/habit-tracker-no-account.html">
+<meta property="og:image" content="https://habitglass.info/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@habitglass">
+<link rel="icon" href="../assets/icon-512.png" sizes="512x512">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/satoshi-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A habit tracker that doesn't want your email", "description": "Why a habit tracker shouldn't need an account, what to check before you trust one with your data, and how HabitGlass keeps your habits on your iPhone.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "Lano Puljic", "url": "https://habitglass.info/"}, "publisher": {"@type": "Organization", "name": "HabitGlass", "logo": {"@type": "ImageObject", "url": "https://habitglass.info/assets/icon-512.png"}}, "image": "https://habitglass.info/assets/og.jpg", "mainEntityOfPage": "https://habitglass.info/articles/habit-tracker-no-account.html", "about": {"@id": "https://habitglass.info/#app"}}</script>
+<script>
+  (function () {
+    var t;
+    try { t = localStorage.getItem('hg-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.documentElement.dataset.theme = t;
+    document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m2.5 6.5 8.4 6a2 2 0 0 0 2.2 0l8.4-6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="shell">
+    <div class="head-row">
+      <a class="brand" href="../index.html">
+        <img class="brand-mark" src="../assets/brand-mark.webp" alt="" width="32" height="32">
+        HabitGlass
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#tour">Tour</a>
+        <a href="../index.html#features">Pro</a>
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../releases.html">Releases</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../support.html">Support</a>
+      </nav>
+
+      <div class="head-actions">
+        <div class="theme-toggle" role="group" aria-label="Appearance">
+          <button type="button" data-set-theme="light" aria-pressed="false" title="Light appearance">
+            <svg aria-hidden="true"><use href="#i-sun"/></svg>
+            <span class="sr-only">Light</span>
+          </button>
+          <button type="button" data-set-theme="dark" aria-pressed="true" title="Dark appearance">
+            <svg aria-hidden="true"><use href="#i-moon"/></svg>
+            <span class="sr-only">Dark</span>
+          </button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://apps.apple.com/us/app/habit-glass-habit-tracker/id6807643942">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-apple"/></svg>
+          Download
+        </a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+          <span class="sr-only">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu glass" id="mobile-menu" hidden>
+      <ul>
+        <li><a href="../index.html#tour">Tour</a></li>
+        <li><a href="../index.html#features">Pro</a></li>
+        <li><a href="../index.html#pricing">Pricing</a></li>
+        <li><a href="../index.html#privacy">Privacy</a></li>
+        <li><a href="../releases.html">Releases</a></li>
+        <li><a href="../guides.html">Guides</a></li>
+        <li><a href="../support.html">Support</a></li>
+      </ul>
+      <a class="btn btn-primary" href="https://apps.apple.com/us/app/habit-glass-habit-tracker/id6807643942">
+        <svg width="18" height="18" aria-hidden="true"><use href="#i-apple"/></svg>
+        Download
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="shell doc-head">
+    <h1>A habit tracker that doesn't want your <em>email</em></h1>
+    <p class="meta">By Lano Puljic, who makes HabitGlass &middot; <time datetime="2026-12-04">4&nbsp;December&nbsp;2026</time></p>
+  </div>
+
+  <div class="shell article-body">
+    <article class="doc glass prose">
+      <p class="callout">
+        <strong>Short answer.</strong> A habit tracker doesn't need to know who you are. Pick
+        one that works without signing up, keeps your data on your phone, syncs through your
+        own iCloud if it syncs at all, and lets you export everything. HabitGlass does all
+        four.
+      </p>
+
+      <p>
+        I make HabitGlass, so weigh this accordingly. I'll stick to things you can check for
+        yourself.
+      </p>
+
+      <h2>Why it matters for habits</h2>
+      <p>
+        Habit data is personal in a quiet way. What you're trying to quit, when you go to bed,
+        how often you skip the gym, the note you wrote on a bad day. An account puts all of
+        that on someone else's server, tied to your email, for as long as that company exists.
+      </p>
+
+      <h2>What to check before you trust one</h2>
+      <ul>
+        <li><strong>Does it open without an email or a sign-in?</strong> If the first screen is a login, your data goes to a server.</li>
+        <li><strong>What does the App Store privacy label say?</strong> It's on the app's page under App Privacy. A short list is a good sign.</li>
+        <li><strong>If it syncs, where to?</strong> Sync through your own iCloud keeps the data in your Apple account, not the developer's database.</li>
+        <li><strong>Can you get your data out?</strong> Look for an export you can open, and check it isn't locked behind a subscription.</li>
+      </ul>
+
+      <h2>How HabitGlass handles it</h2>
+      <ul>
+        <li>No account. Open the app and start a habit.</li>
+        <li>Your habits, check-ins and notes are stored on your iPhone. There's no analytics SDK and no telemetry in the app.</li>
+        <li>iCloud sync is optional. It's part of Pro and uses your own private iCloud.</li>
+        <li>Export a JSON backup or a CSV spreadsheet any time, on the free plan, and restore a backup on a new phone.</li>
+        <li>No ads.</li>
+      </ul>
+      <p>
+        The details, including how a Pro purchase goes through the App Store and RevenueCat,
+        are in the <a href="../privacy.html">privacy policy</a>.
+      </p>
+
+      <h2>The trade-off</h2>
+      <p>
+        No account means no server copy to fall back on. Lose your phone without iCloud sync or
+        a backup, and your history goes with it. Export a backup every so often, or turn on
+        iCloud sync. The <a href="../guides.html#backup">backup guide</a> shows how.
+      </p>
+
+      <h2>Read next</h2>
+      <ul>
+        <li><a href="habit-streak-rest-days.html">Rest days shouldn't break your streak</a></li>
+        <li><a href="chores-repeat-from-last-done.html">Chores that repeat from the last time you did them</a></li>
+        <li><a href="../guides.html">The full HabitGlass guides</a></li>
+      </ul>
+    </article>
+  </div>
+
+  <section class="band">
+    <div class="shell guides-foot reveal">
+      <h2>Start without signing up.</h2>
+      <p class="lede">Two habits are free, with no account. Pro removes the limit.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/us/app/habit-glass-habit-tracker/id6807643942">
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-apple"/></svg>
+          Download HabitGlass
+        </a>
+        <a class="btn btn-ghost" href="./">More articles</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <img class="brand-mark" src="../assets/brand-mark.webp" alt="" width="32" height="32">
+          HabitGlass
+        </a>
+        <p class="foot-blurb">
+          A habit tracker for iPhone. Made by one person who uses it every morning.
+        </p>
+        <div class="foot-social">
+          <a href="https://x.com/habitglass" aria-label="HabitGlass on X">
+            <svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg>
+          </a>
+          <a href="https://www.instagram.com/habit_glass/" aria-label="HabitGlass on Instagram">
+            <svg width="18" height="18" aria-hidden="true"><use href="#i-instagram"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="../index.html#tour">Tour</a></li>
+          <li><a href="../index.html#features">Pro</a></li>
+          <li><a href="../index.html#pricing">Pricing</a></li>
+          <li><a href="../index.html#faq">FAQ</a></li>
+          <li><a href="../releases.html">Releases</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+          <li><a href="../terms.html">Terms of service</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="../guides.html">Guides</a></li>
+          <li><a href="./">Articles</a></li>
+          <li><a href="../articles/">Articles</a></li>
+          <li><a href="../support.html">Support</a></li>
+          <li><a href="mailto:feedback@habitglass.info?subject=HabitGlass%20feedback">Send feedback</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-base">
+      <span>&copy; <span data-year>2026</span> HabitGlass. Built by Lano Puljic.</span>
+      <span>iPhone is a trademark of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
