@@ -1396,6 +1396,23 @@ section {
   text-align: center;
 }
 
+/* AppTierList listing badge. Their code ships a dark and a light image;
+   show the one that matches the site's appearance toggle. */
+.foot-badge {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.9rem;
+}
+
+.foot-badge img {
+  display: block;
+}
+
+:root[data-theme="dark"] .foot-badge a:last-child,
+:root[data-theme="light"] .foot-badge a:first-child {
+  display: none;
+}
+
 /* --------------------------------------------------------------------------
    Legal / support document pages
    -------------------------------------------------------------------------- */
