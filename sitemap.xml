@@ -30,4 +30,24 @@
     <lastmod>2026-11-19</lastmod>
     <priority>0.4</priority>
   </url>
+  <url>
+    <loc>https://habitglass.info/articles/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://habitglass.info/articles/habit-streak-rest-days.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://habitglass.info/articles/chores-repeat-from-last-done.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://habitglass.info/articles/habit-tracker-no-account.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
 </urlset>

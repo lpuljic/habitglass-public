@@ -1503,6 +1503,30 @@ section {
   color: var(--ink);
 }
 
+/* Articles: the doc card, then the shared download band. */
+.article-body {
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.article-list h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.article-list h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.article-list h2 a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.article-list p {
+  margin-bottom: 0;
+}
+
 /* --------------------------------------------------------------------------
    Support and guides
    -------------------------------------------------------------------------- */
@@ -1675,7 +1699,8 @@ html:not(.js) .guide article + article {
 }
 
 /* App buttons named in the copy: Add 160 mL, Adjust, Complete. */
-.guide kbd {
+.guide kbd,
+.prose kbd {
   color: var(--ink);
   font: inherit;
   font-weight: 700;
