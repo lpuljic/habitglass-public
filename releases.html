@@ -134,25 +134,52 @@
         <div class="release-card release-layouts glass">
           <div class="release-copy">
             <h2 id="release-1101">Today's habits, one tap away.</h2>
-            <p class="lede">A new small widget puts the habits you're working through on the Home Screen.</p>
+            <p class="lede">A new small widget puts the habits you're working through on the Home Screen, and every habit card shows only what you want on it.</p>
             <div class="release-highlight-groups">
               <section class="release-highlight-group" aria-label="New features">
                 <h3 class="release-highlight-title"><span aria-hidden="true">✨</span>New Features</h3>
                 <ul class="launch-grid release-layout-highlights">
                   <li>Quick Check is a new small widget with four of today's habits as icons. Tap an icon to check it off, and finished habits dim where they are.</li>
+                  <li>Choose what each habit shows on Today. In Settings, open Home Layout to hide a habit's description, today's progress, history, month tally, or streak. On Tiles, hiding the description moves today's progress up beside the check button.</li>
+                </ul>
+              </section>
+              <section class="release-highlight-group" aria-label="Fixes">
+                <h3 class="release-highlight-title"><span aria-hidden="true">🐞</span>Fixes</h3>
+                <ul class="launch-grid release-layout-highlights">
+                  <li>Tiles side by side on Today stay the same height, even when one shows when it's due next.</li>
                 </ul>
               </section>
             </div>
           </div>
 
-          <div class="release-slideshow" aria-label="HabitGlass v1.10.1 preview">
+          <div class="release-slideshow" data-slideshow role="region" aria-roledescription="carousel" aria-label="HabitGlass v1.10.1 screens">
+
             <div class="release-slides">
-              <figure class="release-slide is-active">
+              <figure class="release-slide is-active" data-label="Quick Check">
                 <picture data-shot="release-1101-quick-check-framed">
                   <source media="(prefers-color-scheme: light)" srcset="assets/shots/release-1101-quick-check-framed-light.webp">
                   <img src="assets/shots/release-1101-quick-check-framed-dark.webp" width="900" height="1840" loading="lazy" alt="A Home Screen with Quick Check in the top corner: Drink water and Push-ups still to do, and Meditate and Morning run dimmed with a check. Habit Focus sits beside it, with the Today widget below.">
                 </picture>
               </figure>
+              <figure class="release-slide" data-label="Habit card details">
+                <picture data-shot="release-1101-card-details-framed">
+                  <source media="(prefers-color-scheme: light)" srcset="assets/shots/release-1101-card-details-framed-light.webp">
+                  <img src="assets/shots/release-1101-card-details-framed-dark.webp" width="900" height="1840" loading="lazy" alt="Home Layout settings with a Drink water card at 1 of 2 L, its month tally and a 4-day streak. Below, On Each Habit has Description and History turned off, and Today's Progress, Month Tally and Streak on.">
+                </picture>
+              </figure>
+            </div>
+
+            <div class="slide-controls">
+              <button class="slide-arrow" type="button" data-slide-prev aria-label="Previous screen">
+                <svg aria-hidden="true"><use href="#i-left"/></svg>
+              </button>
+              <div class="slide-meta">
+                <p class="slide-caption" aria-live="polite" data-slide-caption>Quick Check</p>
+                <div class="slide-dots" data-slide-dots></div>
+              </div>
+              <button class="slide-arrow" type="button" data-slide-next aria-label="Next screen">
+                <svg aria-hidden="true"><use href="#i-right"/></svg>
+              </button>
             </div>
           </div>
         </div>

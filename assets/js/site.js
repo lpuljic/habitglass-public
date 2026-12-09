@@ -306,9 +306,10 @@
       var line = button.querySelector('.release-toggle-line');
       if (version) line.replaceChild(version, line.querySelector('.release-version'));
       button.querySelector('.release-toggle-title').textContent = title.textContent.trim();
-      if (status) line.appendChild(status);
       button.querySelector('.release-toggle-teaser').textContent = (entry.querySelector('.release-copy > .lede') || entry.querySelector('.release-card .lede') || title).textContent.trim();
+      // The status sits with the date, so a long title never pushes it onto a line of its own.
       var details = button.querySelector('.release-toggle-details');
+      if (status) details.appendChild(status);
       if (releaseDate) details.appendChild(releaseDate);
       var heading = document.createElement('h2');
       heading.id = titleID;

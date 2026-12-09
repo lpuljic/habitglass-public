@@ -2029,7 +2029,7 @@ html:not(.js) .guide article + article {
 .release-toggle-title { font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 800; transition: color 0.2s var(--ease); }
 .release-toggle-details { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.55rem; color: var(--ink-mute); font-size: 0.75rem; }
 .release-toggle-line .release-version { font-size: 0.875rem; }
-.release-toggle-line .release-status { flex: none; padding: 0.22rem 0.5rem; font-size: 0.625rem; }
+.release-toggle-details .release-status { flex: none; padding: 0.18rem 0.5rem; font-size: 0.625rem; }
 .release-toggle-teaser { overflow: hidden; color: var(--ink-mute); font-size: 0.875rem; text-overflow: ellipsis; white-space: nowrap; }
 .release-toggle[aria-expanded='true'] .release-toggle-teaser { display: none; }
 .release-toggle .chev { width: 18px; height: 18px; flex: none; color: var(--ink-mute); transition: transform 0.25s var(--ease); }
