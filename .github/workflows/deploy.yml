@@ -16,12 +16,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Upload and deploy are separate jobs, the way GitHub's Pages starter
+  # workflows do it. In one job, deploy-pages sometimes looks for the artifact
+  # before it's registered and fails with "No artifacts named github-pages".
+  # If deploy still fails, re-run failed jobs only. Re-running build in the
+  # same run uploads a second artifact and fails with "Multiple artifacts".
+  build:
     if: github.repository == 'lpuljic/habitglass-public'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -31,6 +33,13 @@ jobs:
         with:
           path: .
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
