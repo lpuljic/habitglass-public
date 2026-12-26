@@ -2,10 +2,14 @@
 (function () {
   'use strict';
 
-  /* Water and reading help moved from Support to Guides, and the app's
-     Settings still links to the old anchor. */
+  /* Water help moved from Support to its own guide, and older links still
+     point at the anchors on the Support and Guides pages. */
   if (location.hash === '#tracking' && /\/support(\.html)?$/.test(location.pathname)) {
-    location.replace('guides.html#water');
+    location.replace('guides/water.html');
+    return;
+  }
+  if (location.hash === '#water' && /\/guides(\.html)?$/.test(location.pathname)) {
+    location.replace('guides/water.html');
     return;
   }
 
