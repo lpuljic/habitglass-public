@@ -420,14 +420,14 @@ section {
   position: sticky;
   top: 0;
   z-index: 60;
-  padding-block: 0.85rem;
+  padding-block: clamp(0.72rem, 1.3vw, 1.15rem);
   background: var(--bg);
-  transition: border-color 0.3s var(--ease);
-  border-bottom: 1px solid transparent;
+  transition: background-color 0.4s var(--ease), border-color 0.3s var(--ease);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .site-head.is-stuck {
-  border-bottom-color: var(--hairline);
+  border-bottom-color: var(--hairline-lit);
 }
 
 .head-row {
@@ -440,16 +440,16 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  font-weight: 900;
-  font-size: 1.0625rem;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  letter-spacing: -0.05em;
   flex: none;
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
   flex: none;
   box-shadow: 0 6px 18px -10px var(--phone-shadow);
 }
@@ -462,7 +462,7 @@ section {
   margin-inline-start: auto;
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: clamp(1rem, 2vw, 1.75rem);
   font-size: 0.9375rem;
   font-weight: 500;
 }
@@ -595,6 +595,9 @@ section {
 .mobile-menu {
   margin-top: 0.75rem;
   padding: 0.5rem;
+  max-height: calc(100dvh - 5.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: var(--radius-lg);
 }
 
@@ -638,9 +641,23 @@ section {
   }
   .head-row {
     justify-content: space-between;
+    gap: 0.5rem;
   }
   .head-actions {
     margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 359px) {
+  .theme-toggle {
+    --swatch: 34px;
+  }
+  .head-actions, .brand {
+    gap: 0.4rem;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -792,6 +809,35 @@ section {
 .month .bar {
   flex: 1 1 0;
   min-width: 0;
+}
+
+/* The dial and page titles bend a month around the same pivot, half the
+   width of the current arc. Each bar is still one day. */
+.ribbon, .margin-arc {
+  position: absolute;
+  container-type: inline-size;
+  aspect-ratio: 1;
+  rotate: var(--start);
+  pointer-events: none;
+}
+
+:is(.ribbon, .margin-arc) .bar {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--bar-width);
+  height: var(--bar-height);
+  translate: -50% 0;
+  transform-origin: 50% 50cqi;
+  rotate: calc(var(--day) * var(--step));
+}
+
+.margin-arc .bar.lit::before {
+  box-shadow: none;
+}
+
+.margin-arc .bar.today {
+  outline-offset: 1px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1264,9 +1310,9 @@ section {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.35rem 0;
-  font-weight: 700;
-  font-size: 1.0625rem;
-  letter-spacing: -0.018em;
+  font-weight: 500;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  letter-spacing: -0.025em;
   cursor: pointer;
   list-style: none;
   transition: color 0.2s var(--ease);
@@ -1276,7 +1322,8 @@ section {
   display: none;
 }
 
-.faq summary:hover {
+.faq summary:hover,
+.faq details[open] summary {
   color: var(--accent);
 }
 
@@ -1295,7 +1342,7 @@ section {
 .faq .answer {
   padding-bottom: 1.4rem;
   max-width: 42rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--ink-soft);
 }
 
@@ -1308,7 +1355,7 @@ section {
    -------------------------------------------------------------------------- */
 
 .site-foot {
-  padding-block: clamp(4.5rem, 7vw, 6rem) 2.5rem;
+  padding-block: clamp(3rem, 5vw, 4.5rem) 2rem;
   margin-top: clamp(3rem, 6vw, 5rem);
   border-top: 1px solid var(--hairline);
 }
@@ -1383,25 +1430,23 @@ section {
 }
 
 .foot-base {
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-  padding-top: 1.9rem;
+  margin-top: clamp(2.25rem, 4vw, 3rem);
+  padding-top: 1.6rem;
   border-top: 1px solid var(--hairline);
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: column;
-  gap: 0.35rem;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.25rem 2rem;
   font-size: 0.8125rem;
   color: var(--ink-mute);
-  text-align: center;
 }
 
 /* AppTierList listing badge. Their code ships a dark and a light image;
    show the one that matches the site's appearance toggle. */
 .foot-badge {
   display: flex;
-  justify-content: center;
-  margin-top: 0.9rem;
+  grid-column: 2;
+  grid-row: 1 / 3;
 }
 
 .foot-badge img {
@@ -1413,24 +1458,61 @@ section {
   display: none;
 }
 
+/* Page titles and the last invitation on the homepage share a pair of
+   quieter months. On a phone, just one fits above the title. */
+:is(.doc-head, .guides-hero, .support-hero, .release-hero-inner, .closer-invite) {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(3.5rem, 5vw, 5rem);
+  padding-inline: min(17vw, 14rem);
+  min-height: min(25vw, 20rem);
+}
+
+.margin-arc {
+  --c: var(--accent);
+  --step: 3.5deg;
+  --start: -140deg;
+  --bar-width: 1.9%;
+  --bar-height: 14%;
+  width: 22%;
+  left: 6%;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: -1;
+  mask-image: linear-gradient(135deg, transparent 8%, black 48%, transparent 92%);
+}
+
+.margin-arc + .margin-arc {
+  left: auto;
+  right: 6%;
+  rotate: calc(var(--start) + 180deg);
+}
+
 /* --------------------------------------------------------------------------
    Legal / support document pages
    -------------------------------------------------------------------------- */
 
-.doc-head {
-  padding-block: clamp(2.5rem, 5vw, 3.5rem) clamp(1.25rem, 2.5vw, 2rem);
-  text-align: center;
+.doc-head h1 {
+  font-size: clamp(2.25rem, 5.2vw, 4.5rem);
 }
 
-.doc-head h1 {
-  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
+.doc-head h1:not(:first-child) {
   margin-top: 1.1rem;
 }
 
 .doc-head .meta {
-  margin-top: 1rem;
-  font-size: 0.875rem;
+  max-width: 40rem;
+  font-size: 1rem;
   color: var(--ink-mute);
+}
+
+.doc-head h1 + .meta {
+  margin-top: 1.25rem;
 }
 
 .doc {
@@ -1526,8 +1608,14 @@ section {
 }
 
 .article-list h2 {
-  margin-top: 2.25rem;
+  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+  margin-top: 1.75rem;
   margin-bottom: 0.5rem;
+}
+
+.article-list h2:not(:first-child) {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--hairline);
 }
 
 .article-list h2 a {
@@ -1548,38 +1636,21 @@ section {
    Support and guides
    -------------------------------------------------------------------------- */
 
-.support-hero {
-  padding-block: clamp(3.5rem, 8vw, 6.5rem) 0;
-  text-align: center;
-}
-
-.support-hero h1 {
-  font-size: clamp(2.75rem, 6vw, 4.5rem);
-}
-
-.support-hero .lede {
-  max-width: 32rem;
-  margin: 1.25rem auto 0;
-}
-
-.guides-hero {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: end;
-  gap: 2rem 4rem;
-  padding-block: clamp(3rem, 7vw, 6rem) 3rem;
+.support-hero, .guides-hero {
   border-bottom: 1px solid var(--hairline);
 }
 
-.guides-hero h1 {
-  max-width: 10ch;
-  font-size: clamp(3rem, 5.5vw, 4.75rem);
-  line-height: 1.04;
+.support-hero h1, .guides-hero h1 {
+  font-size: clamp(2.75rem, 5.75vw, 4.75rem);
+}
+
+.support-hero .lede, .guides-hero .lede {
+  max-width: 32rem;
+  margin-top: 1.25rem;
+  text-wrap: balance;
 }
 
 .guides-hero .lede {
-  max-width: 29rem;
-  margin: 0 0 0.2rem;
   font-size: 1.125rem;
 }
 
@@ -1961,17 +2032,6 @@ html:not(.js) .guide article + article {
 
 .release-page {
   overflow: hidden;
-}
-
-.release-hero {
-  padding-block: clamp(4rem, 9vw, 8rem) clamp(3rem, 7vw, 6rem);
-  text-align: center;
-}
-
-.release-hero-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
 
 .release-hero h1 {
@@ -2446,9 +2506,6 @@ html:not(.js) .slide-controls {
 }
 
 @media (max-width: 620px) {
-  .release-hero {
-    padding-top: 3rem;
-  }
   .release-hero h1 {
     font-size: clamp(2.5rem, 13vw, 3.5rem);
   }
@@ -2565,12 +2622,27 @@ html:not(.js) .slide-controls {
 .plans {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* Topics become a compact index above the guide on smaller screens. */
-  .guides-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    padding-bottom: 2rem;
+  :is(.doc-head, .guides-hero, .support-hero, .release-hero-inner, .closer-invite) {
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    padding-block: 2.75rem;
   }
+  .js :is(.doc-head, .guides-hero, .support-hero, .release-hero-inner, .closer-invite) {
+    padding-top: 6.5rem;
+  }
+  .margin-arc {
+    --step: 4.5deg;
+    --start: -65deg;
+    --bar-width: 2.55%;
+    width: 7rem;
+    left: 50%;
+    top: 2.5rem;
+    translate: -50% 0;
+    mask-image: none;
+  }
+  .margin-arc + .margin-arc {
+    display: none;
+  }
+  /* Topics become a compact index above the guide on smaller screens. */
   .guides-hero h1 {
     max-width: 14ch;
   }
@@ -2641,8 +2713,24 @@ html:not(.js) .slide-controls {
     grid-template-columns: minmax(0, 1fr);
   }
   .foot-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem 0.75rem;
+  }
+  .foot-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+  .foot-col, .foot-col ul {
+    font-size: 0.875rem;
+  }
+  .foot-social {
+    margin-bottom: 0;
+  }
+  .foot-base {
+    grid-template-columns: 1fr;
+  }
+  .foot-badge {
+    grid-area: auto;
+    margin-top: 1rem;
   }
   .cta-row .btn {
     width: 100%;

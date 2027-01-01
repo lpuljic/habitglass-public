@@ -200,6 +200,7 @@
     };
 
     syncSpy();
+    document.fonts.ready.then(function () { place(activeLink); });
     var spyTick = false;
     addEventListener('scroll', function () {
       if (spyTick) return;
@@ -278,7 +279,7 @@
         entry.target.classList.add('in');
         io.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -12% 0px' });
     for (var t = 0; t < targets.length; t++) io.observe(targets[t]);
   }
 
@@ -485,7 +486,8 @@
      as the month comes up from the bottom of the screen and reaches today at
      `stop` of the way down, or wherever the month sits when the page runs
      out. Days the walk hasn't reached are still to come. */
-  function walkDays(month, bars, seed, today, stop) {
+  function walkDays(month, seed, today, render) {
+    var stop = +month.dataset.scrub || 0.5;
     var last = seed.replace(/0+$/, '').length;
     var shown = -1;
     return function () {
@@ -497,9 +499,22 @@
       if (k === shown) return;
       shown = k;
       var walked = seed.slice(0, k) + seed.slice(k).replace(/./g, '0');
-      drawDays(bars, parseDays(walked, Math.min(k, today)));
+      render(parseDays(walked, Math.min(k, today)));
       if (k === last && month.hasAttribute('data-finale')) month.classList.add('is-complete');
     };
+  }
+
+  /* The same two months frame each page title and the closing invitation. */
+  var titleBlock = document.querySelector('.doc-head, .guides-hero, .support-hero, .release-hero-inner, .closer-invite');
+  if (titleBlock) {
+    ['111101111111011111111111111000', '111111110111111111011111111000'].forEach(function (seed) {
+      var arc = document.createElement('div');
+      arc.className = 'month margin-arc';
+      arc.setAttribute('aria-hidden', 'true');
+      arc.dataset.editorialDays = seed;
+      arc.dataset.today = '27';
+      titleBlock.appendChild(arc);
+    });
   }
 
   /* Editorial illustrations share the day renderer, not screenshot geometry.
@@ -521,16 +536,15 @@
       var bars = [];
       for (var day = 0; day < days.length; day++) {
         var bar = makeBar('span');
-        if (opening || finale) bar.style.setProperty('--day', day);
-        else if (!scrub) bar.style.setProperty('--t', day * 24 + 'ms');
+        bar.style.setProperty('--day', day);
+        if (!opening && !finale && !scrub) bar.style.setProperty('--t', day * 24 + 'ms');
         month.appendChild(bar);
         bars.push(bar);
       }
-      if (month.parentElement.classList.contains('ribbon')) month.parentElement.classList.add('has-days');
       if (opening) {
         drawDays(bars, days);
       } else if (scrub) {
-        scrubs.push(walkDays(month, bars, seed, today, +month.dataset.scrub || 0.5));
+        scrubs.push(walkDays(month, seed, today, function (frame) { drawDays(bars, frame); }));
       } else {
         drawDays(bars, days, !reduceMotion);
         var fill = function () { drawDays(bars, days); };
@@ -544,18 +558,6 @@
           }, { threshold: 0.15 });
           observer.observe(month);
         }
-      }
-      /* A passing pointer makes the interlude respond like a row of keys. */
-      if (month.closest('.month-interlude')) {
-        month.addEventListener('pointerover', function (event) {
-          if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          var at = bars.indexOf(event.target);
-          if (at < 0) return;
-          bars.slice(Math.max(0, at - 1), at + 2).forEach(function (bar) {
-            bar.getAnimations().forEach(function (animation) { animation.cancel(); });
-            bar.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(1.18)', offset: .35 }, { transform: 'scaleY(1)' }], { duration: 650, easing: 'ease-out' });
-          });
-        });
       }
       /* The wordmark and its month share one quiet, decorative pointer response. */
       if (finale) {
@@ -585,32 +587,21 @@
     openingHero.classList.add('opening-motion');
   }
 
-  if (scrubs.length) {
-    var walking = false;
-    var walk = function () {
-      walking = false;
-      for (var s = 0; s < scrubs.length; s++) scrubs[s]();
-    };
-    var queueWalk = function () {
-      if (walking) return;
-      walking = true;
-      requestAnimationFrame(walk);
-    };
-    walk();
-    addEventListener('scroll', queueWalk, { passive: true });
-    addEventListener('resize', queueWalk);
-  }
-
   /* The tour: the point crossing the middle of the screen is the one being
      read. Its screen shows on the phone, its caption under it, and the phone
      turns a little towards it. Pointing at a point reads it too. */
   var story = document.querySelector('.product-story');
   var points = story ? story.querySelectorAll('.story-point') : [];
-  if (points.length && 'IntersectionObserver' in window) {
+  if (points.length) {
+    var wideStory = matchMedia('(min-width: 721px)');
     var stepped = story.querySelectorAll('.story-screen [data-step]');
     var readPoint = function (n) {
       if (story.dataset.step === String(n)) return;
-      for (var p = 0; p < points.length; p++) points[p].classList.toggle('is-active', p === n);
+      for (var p = 0; p < points.length; p++) {
+        points[p].classList.toggle('is-active', p === n);
+        var button = points[p].querySelector('button');
+        if (button) button.setAttribute('aria-pressed', String(p === n));
+      }
       for (var q = 0; q < stepped.length; q++) {
         var on = stepped[q].dataset.step === String(n);
         stepped[q].classList.toggle('is-active', on);
@@ -618,20 +609,38 @@
       }
       story.dataset.step = n;
     };
-    readPoint(0);
-    story.classList.add('is-reading');
-    var pointIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) readPoint(Array.prototype.indexOf.call(points, entry.target));
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    for (var sp = 0; sp < points.length; sp++) {
-      pointIO.observe(points[sp]);
-      (function (n) {
-        points[n].addEventListener('pointerenter', function (e) {
-          if (e.pointerType === 'mouse') readPoint(n);
+    /* On small screens the photo sits above the text. Keep the headings
+       plain and expose the same details capture to everyone. */
+    var layoutStory = function () {
+      story.classList.toggle('is-reading', wideStory.matches);
+      points.forEach(function (point, n) {
+        var title = point.querySelector('h3');
+        if (!wideStory.matches) {
+          title.replaceChildren(title.textContent);
+          return;
+        }
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = title.textContent;
+        button.addEventListener('focus', function () { readPoint(n); });
+        button.addEventListener('click', function () { readPoint(n); });
+        button.addEventListener('pointerenter', function (event) {
+          if (event.pointerType === 'mouse') readPoint(n);
         });
-      })(sp);
+        title.replaceChildren(button);
+      });
+      readPoint(wideStory.matches ? 0 : 2);
+    };
+    layoutStory();
+    wideStory.addEventListener('change', layoutStory);
+    if ('IntersectionObserver' in window) {
+      var pointIO = new IntersectionObserver(function (entries) {
+        if (!wideStory.matches) return;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) readPoint(Array.prototype.indexOf.call(points, entry.target));
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      points.forEach(function (point) { pointIO.observe(point); });
     }
   }
 
@@ -645,12 +654,17 @@
     var FIRST = field.dataset.first ? +field.dataset.first : -1;
     var monthDays = parseDays(field.dataset.seed, TODAY);
     var selectedDay = TODAY;
-    var feedback = document.querySelector('[data-month-feedback]');
+    var logToday = document.querySelector('[data-log-today]');
     var dayStatus = document.querySelector('[data-day-status]');
     var resetMonth = document.querySelector('[data-month-reset]');
     var stateNames = { done: 'Done', partial: 'Partial', missed: 'Missed', open: 'Open', rest: 'Rest day' };
     var bars = [];
     var taps = [];
+
+    /* The 404 uses the same playable strip without dates or readouts. */
+    var dayLabel = function (i) {
+      return FIRST >= 0 ? DAY_NAMES[(FIRST + i) % 7] + ' ' + (i + 1) + ' September' : 'Day ' + (i + 1);
+    };
 
     for (var i = 0; i < monthDays.length; i++) {
       var d = monthDays[i];
@@ -660,11 +674,7 @@
         b.type = 'button';
         b.tabIndex = d.today ? 0 : -1;
         b.dataset.i = i;
-        b.setAttribute(
-          'aria-label',
-          (FIRST >= 0 ? DAY_NAMES[(FIRST + i) % 7] + ' ' + (i + 1) + ' September' : 'Day ' + (i + 1)) +
-            (d.today ? ', today' : '')
-        );
+        b.setAttribute('aria-label', dayLabel(i) + (d.today ? ', today' : ''));
         taps.push(b);
       }
       field.appendChild(b);
@@ -679,69 +689,91 @@
     };
 
     var showDay = function (i) {
-      selectedDay = i;
-      var text = 'September ' + (i + 1) + ' · ' + stateNames[monthDays[i].s];
-      if (dayStatus && dayStatus.textContent !== text) dayStatus.textContent = text;
+      if (!dayStatus) return;
+      var day = monthDays[i];
+      var text = dayLabel(i) + ' · ' + (day.future ? 'Upcoming' : stateNames[day.s]);
+      if (dayStatus.textContent !== text) dayStatus.textContent = text;
     };
 
-    var render = function () {
-      var link = drawDays(bars, monthDays);
-      var t = tally(monthDays);
-      put('done', t.done);
-      put('due', t.due);
-      put('streak', plural(link.count, 'day'));
+    var renderMonth = function (days) {
+      var link = drawDays(bars, days);
+      if (!outs.length) return;
+      var t = tally(days);
       put('days', t.done);
-      put('best', bestRun(monthDays));
+      put('streak', plural(link.count, 'day'));
+      put('best', plural(bestRun(days), 'day'));
       put('rate', (t.due ? Math.round((t.done / t.due) * 100) : 0) + '%');
+    };
+
+    /* Scrolling previews the month. Once someone takes over, keep their
+       edits and the readouts together, even when they scroll back up. */
+    var editing = false;
+    var renderEdit = function () {
+      editing = true;
+      renderMonth(monthDays);
+      if (logToday) logToday.textContent = monthDays[TODAY].s === 'done' ? 'Undo today' : 'Log today';
       showDay(selectedDay);
     };
+    if (!reduceMotion && 'scrub' in field.dataset) {
+      var previewMonth = walkDays(field, field.dataset.seed, TODAY, renderMonth);
+      scrubs.push(function () { if (!editing) previewMonth(); });
+      field.closest('.month-card').addEventListener('focusin', function () {
+        if (!editing) renderEdit();
+      });
+    } else {
+      renderMonth(monthDays);
+    }
+    showDay(selectedDay);
 
-    var setDay = function (i, on) {
-      selectedDay = i;
-      var day = monthDays[i];
-      var next = on ? 'done' : day.today ? 'open' : 'missed';
-      if (day.s === next) {
-        showDay(i);
-        return;
+    var paintDays = function (from, to, on) {
+      for (var i = Math.min(from, to); i <= Math.max(from, to); i++) {
+        var day = monthDays[i];
+        if (day.s !== 'rest' && !day.future) day.s = on ? 'done' : day.today ? 'open' : 'missed';
       }
-      day.s = next;
-      render();
+      selectedDay = to;
+      renderEdit();
     };
+    if (logToday) logToday.addEventListener('click', function () {
+      paintDays(TODAY, TODAY, monthDays[TODAY].s !== 'done');
+    });
 
     /* A press lands on the nearest tappable day, so the gaps between bars
-       count too, and a drag paints that day's new state across the rest. */
+       count too, and a drag paints that day's new state across the rest.
+       Rest and future days keep their own slots so tapping one can't edit a neighbour. */
     var nearest = function (x) {
-      var best = null;
-      var bestD = Infinity;
-      for (var n = 0; n < taps.length; n++) {
-        var r = taps[n].getBoundingClientRect();
-        var dist = Math.abs(x - (r.left + r.width / 2));
-        if (dist < bestD) {
-          bestD = dist;
-          best = taps[n];
-        }
-      }
-      return best ? +best.dataset.i : -1;
+      var rect = field.getBoundingClientRect();
+      var i = Math.floor((x - rect.left) / rect.width * bars.length);
+      return Math.max(0, Math.min(bars.length - 1, i));
     };
 
     var painting = null;
     field.addEventListener('pointerdown', function (e) {
-      if (e.button) return;
+      if (e.button || !e.isPrimary) return;
       var i = nearest(e.clientX);
-      if (i < 0) return;
-      painting = monthDays[i].s !== 'done';
-      setDay(i, painting);
+      if (bars[i].tagName !== 'BUTTON') return showDay(i);
+      /* Wait for a tap or a horizontal drag so a swipe to scroll doesn't edit a day. */
+      painting = { day: i, on: monthDays[i].s !== 'done', x: e.clientX, y: e.clientY };
       field.setPointerCapture(e.pointerId);
     });
+    /* A passing pointer makes the interlude respond like a row of keys. */
     field.addEventListener('pointermove', function (e) {
-      if (painting === null) return;
-      setDay(nearest(e.clientX), painting);
+      if (!e.isPrimary) return;
+      var i = nearest(e.clientX);
+      if (!painting) {
+        if (e.pointerType === 'mouse') showDay(i);
+        return;
+      }
+      if (i === painting.day || Math.abs(e.clientY - painting.y) > Math.abs(e.clientX - painting.x)) return;
+      paintDays(painting.day, i, painting.on);
+      painting.day = i;
     });
-    var stopPaint = function () {
+    field.addEventListener('pointerleave', function () { showDay(selectedDay); });
+    field.addEventListener('pointerup', function (e) {
+      if (!e.isPrimary || !painting) return;
+      paintDays(painting.day, nearest(e.clientX), painting.on);
       painting = null;
-    };
-    field.addEventListener('pointerup', stopPaint);
-    field.addEventListener('pointercancel', stopPaint);
+    });
+    field.addEventListener('pointercancel', function () { painting = null; });
 
     /* Keyboard: Enter or Space toggles (a click with no pointer behind it),
        arrows move between days. Pointer clicks are handled above. */
@@ -749,11 +781,14 @@
       var btn = e.target.closest('button.bar');
       if (!btn || e.detail !== 0) return;
       var i = +btn.dataset.i;
-      setDay(i, monthDays[i].s !== 'done');
+      paintDays(i, i, monthDays[i].s !== 'done');
     });
     field.addEventListener('focusin', function (e) {
       var btn = e.target.closest('button.bar');
-      if (btn) showDay(+btn.dataset.i);
+      if (btn) {
+        selectedDay = +btn.dataset.i;
+        showDay(selectedDay);
+      }
     });
     field.addEventListener('keydown', function (e) {
       var step = { ArrowRight: 1, ArrowLeft: -1, Home: -taps.length, End: taps.length }[e.key];
@@ -772,10 +807,24 @@
       monthDays = parseDays(field.dataset.seed, TODAY);
       selectedDay = TODAY;
       for (var n = 0; n < taps.length; n++) taps[n].tabIndex = +taps[n].dataset.i === TODAY ? 0 : -1;
-      render();
+      renderEdit();
     });
-    render();
-    if (feedback) feedback.hidden = false;
+  }
+
+  if (scrubs.length) {
+    var walking = false;
+    var walk = function () {
+      walking = false;
+      for (var s = 0; s < scrubs.length; s++) scrubs[s]();
+    };
+    var queueWalk = function () {
+      if (walking) return;
+      walking = true;
+      requestAnimationFrame(walk);
+    };
+    walk();
+    addEventListener('scroll', queueWalk, { passive: true });
+    addEventListener('resize', queueWalk);
   }
 
   /* ------------------------------------------------------- small months */
@@ -926,10 +975,11 @@
       healthBars.push(hBar);
     }
     var drawSteps = function (steps, hold) {
+      steps = Math.round(steps);
       var days = parseDays(BEFORE + (steps >= GOAL ? '1' : 'p'), BEFORE.length);
       days[BEFORE.length].r = Math.min(1, steps / GOAL);
       drawDays(healthBars, days, hold);
-      stepsOut.textContent = Math.round(steps).toLocaleString('en-US');
+      stepsOut.textContent = steps.toLocaleString('en-US');
       health.classList.toggle('is-done', steps >= GOAL);
     };
     var countSteps = function (from, to, ms, done) {
